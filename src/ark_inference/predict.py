@@ -1,6 +1,7 @@
 import argparse
 import csv
 import logging
+from dataclasses import replace
 from pathlib import Path
 
 import torch
@@ -18,6 +19,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--images", type=Path, required=True, help="image file, image folder or parquet shard")
     parser.add_argument("--output", type=Path, required=True, help="output CSV")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--checkpoint", type=Path, help="weights file, overrides the checkpoint path in the config")
     parser.add_argument("--head", help="head name from the config, default from config")
     parser.add_argument("--log", type=Path, help="log file, default next to the CSV")
     parser.add_argument("--limit", type=int, help="process only the first N images not yet done")
@@ -34,6 +36,8 @@ def read_done(output: Path) -> set[str]:
 def main() -> None:
     args = parse_args()
     cfg = load_config(args.config)
+    if args.checkpoint:
+        cfg = replace(cfg, checkpoint=args.checkpoint.resolve())
     head_name = args.head or cfg.default_head
     head = cfg.heads[head_name]
 
