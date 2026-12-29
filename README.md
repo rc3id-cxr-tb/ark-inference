@@ -17,7 +17,7 @@ The weights file is used as it is. Do not unzip it.
 ## Setup
 
 ```bash
-git clone https://github.com/Liamours/ark-inference
+git clone https://github.com/rc3id-cxr-tb/ark-inference
 cd ark-inference
 uv sync
 ```
